@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temporary Service Issue</title>
+
+<style>
+    *{
+        box-sizing:border-box;
+        margin:0;
+        padding:0;
+        font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    }
+
+    body{
+        height:100vh;
+        background:#0f172a;
+        color:white;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        text-align:center;
+        padding:20px;
+    }
+
+    .container{
+        max-width:600px;
+    }
+
+    .icon{
+        font-size:70px;
+        margin-bottom:20px;
+    }
+
+    h1{
+        font-size:32px;
+        margin-bottom:10px;
+        font-weight:600;
+    }
+
+    p{
+        color:#cbd5f5;
+        line-height:1.6;
+        margin-bottom:25px;
+        font-size:16px;
+    }
+
+    .status{
+        display:inline-flex;
+        align-items:center;
+        gap:10px;
+        margin-bottom:30px;
+        color:#93c5fd;
+        font-size:14px;
+    }
+
+    .dot{
+        width:10px;
+        height:10px;
+        background:#f97316;
+        border-radius:50%;
+        animation:pulse 1.5s infinite;
+    }
+
+    @keyframes pulse{
+        0%{opacity:.4; transform:scale(.9);}
+        50%{opacity:1; transform:scale(1.2);}
+        100%{opacity:.4; transform:scale(.9);}
+    }
+
+    button{
+        border:none;
+        padding:14px 26px;
+        background:#2563eb;
+        color:white;
+        font-size:15px;
+        border-radius:8px;
+        cursor:pointer;
+        transition:.2s;
+    }
+
+    button:hover{
+        background:#1d4ed8;
+    }
+
+    .retry{
+        margin-top:20px;
+        font-size:13px;
+        color:#94a3b8;
+    }
+
+    footer{
+        margin-top:40px;
+        font-size:12px;
+        color:#64748b;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="icon">⚠️</div>
+
+    <h1>Temporary Service Issue</h1>
+
+    <p>
+        We are currently experiencing technical difficulties and the site is temporarily unavailable.
+        Our team is working to restore service as quickly as possible.
+    </p>
+
+    <div class="status">
+        <div class="dot"></div>
+        System status: investigating issue
+    </div>
+
+    <button onclick="retryNow()">Try Again</button>
+
+    <div class="retry">
+        Automatic retry in <span id="countdown">30</span> seconds
+    </div>
+
+    <footer>
+        Thank you for your patience.
+    </footer>
+
+</div>
+
+<script>
+let seconds = 30;
+
+const countdownElement = document.getElementById("countdown");
+
+function tick(){
+    seconds--;
+    countdownElement.textContent = seconds;
+
+    if(seconds <= 0){
+        location.reload();
+    }
+}
+
+setInterval(tick,1000);
+
+function retryNow(){
+    location.reload();
+}
+</script>
+
+</body>
+</html>
